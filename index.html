@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Invitation</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ece9e6, #ffffff);
+    color: #333;
+  }
+
+  .card {
+    text-align: center;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px 70px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.05);
+    pointer-events: none; /* Allows mouse to reach buttons behind the card */
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  button {
+    position: absolute;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    color: #fff;
+    outline: none;
+    /* Initial state: visible near center */
+    top: 60%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    transition: box-shadow 0.2s;
+  }
+
+  #yesBtn {
+    background: #007bff;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    margin-left: -80px;
+  }
+
+  #noBtn {
+    background: #6c757d;
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+    margin-left: 80px;
+  }
+
+  .final {
+    font-size: 2.2rem;
+    font-weight: bold;
+    text-align: center;
+    color: #2c3e50;
+    animation: pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>I've created a dashboard for you.<br>Would you like to view it?</h1>
+</div>
+
+<button id="yesBtn" tabindex="-1">Yes, please!</button>
+<button id="noBtn" tabindex="-1">No, thanks</button>
+
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const reportUrl = 'https://app.powerbi.com/groups/me/apps/5d5e3384-7399-40bc-b375-c0e57c62f55f/reports/43f4812a-efdb-46c0-beb2-4f53f8ae99a7/ReportSection00e4547e8403b96d1cc8?experience=power-bi';
+
+  function moveButton(btn) {
+    // Reset initial centering CSS
+    btn.style.transform = "none";
+    btn.style.margin = "0";
+
+    const padding = 40;
+    const maxX = window.innerWidth - btn.offsetWidth - padding;
+    const maxY = window.innerHeight - btn.offsetHeight - padding;
+
+    const x = Math.max(padding, Math.random() * maxX);
+    const y = Math.max(padding, Math.random() * maxY);
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+  }
+
+  // Initial jump to random positions once loaded
+  window.onload = () => {
+    moveButton(yesBtn);
+    moveButton(noBtn);
+  };
+
+  // Jump on hover
+  yesBtn.addEventListener("mouseover", () => moveButton(yesBtn));
+  noBtn.addEventListener("mouseover", () => moveButton(noBtn));
+
+  // Jump on focus (prevents Tab key selection)
+  yesBtn.addEventListener("focus", () => moveButton(yesBtn));
+  noBtn.addEventListener("focus", () => moveButton(noBtn));
+
+  // REDIRECT logic for "Yes"
+  yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `<div class="final">Taking you to the dashboard... 🚀</div>`;
+    setTimeout(() => {
+      window.location.href = reportUrl;
+    }, 1000); // 1 second delay to show the "Success" message
+  });
+
+  // Message for "No" (if they ever manage to click it!)
+  noBtn.addEventListener("click", () => {
+    document.body.innerHTML = `<div class="final">Maybe next time! 🔒</div>`;
+  });
+</script>
+
+</body>
+</html>
